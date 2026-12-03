@@ -19,7 +19,7 @@
 
 ```bash
 uv init myapp && cd myapp
-uv add "python-infra @ git+https://github.com/meno-811/python-infra@v0.1.0"
+uv add "python-infra @ git+https://github.com/meno-811/python-infra.git@v0.1.0"
 ```
 
 然后在项目里只写业务代码和启动编排：
@@ -70,14 +70,14 @@ uv run python main.py
 升级版本就是换 tag 重新 `uv add`：
 
 ```bash
-uv add "python-infra @ git+https://github.com/meno-811/python-infra@v0.1.1"
+uv add "python-infra @ git+https://github.com/meno-811/python-infra.git@v0.1.1"
 ```
 
 说明：
 
 - `uv.lock` 会锁定解析到的 commit，等价于 `go.sum`；提交它。
-- 用 `@main` 代替 tag 会拉最新提交，版本会漂移，生产环境建议用 tag。
-- 私有仓库用 SSH 地址：`git+ssh://git@github.com/<owner>/<repo>.git@v0.1.0`。
+- 用 `@master` 代替 tag 会拉最新提交，版本会漂移，生产环境建议用 tag。
+- 私有仓库用 SSH 地址：`git+ssh://git@github.com/meno-811/python-infra.git@v0.1.0`。
 - 两个仓库同时开发时改用本地路径依赖：`uv add --editable /path/to/python-infra`。
 - 完整编排（数据库、调度器、MCP、优雅退出）见 `demo/domain_demo.py` 与下文「最小启动模板」。
 
